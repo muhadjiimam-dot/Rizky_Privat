@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIM Back-Office RIZKY PRIVAT | Portal Internal Manajemen</title>
+  <meta name="description"
+    content="Sistem Informasi Manajemen internal bimbingan belajar RIZKY PRIVAT. Login personalisasi untuk Admin Privat, Admin Reguler, dan Admin Khusus Keuangan.">
+  <meta name="theme-color" content="#FF6600">
+
+  <!-- Favicon / Brand Icon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FF6600'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm-8.8 8.16l2.8 1.28V16c0 3.31 2.69 6 6 6s6-2.69 6-6v-4.56l2.8-1.28L12 14.54l-8.8-4.38z'/></svg>">
+
+  <!-- Admin CSS Stylesheet -->
+  <link rel="stylesheet" href="css/admin.css?v=20261203">
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       1. HALAMAN LOGIN UTAMA (AUTENTIKASI ADMIN)
+       ========================================================================== -->
+  <div class="login-screen-wrapper" id="loginScreen">
+    <div class="simple-login-card">
+      <div class="simple-login-header">
+        <div class="simple-brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <h1 class="simple-login-title">RIZKY <span>PRIVAT</span></h1>
+        <p class="simple-login-subtitle">SIM Back-Office Web Admin</p>
+      </div>
+
+      <!-- Error Notification -->
+      <div class="login-error-msg" id="loginErrorMsg">Kredensial tidak valid</div>
+
+      <form id="loginForm" class="simple-login-form">
+        <div class="login-field">
+          <label for="loginName">Nama Lengkap Admin</label>
+          <div class="input-with-icon">
+            <span class="input-icon">👤</span>
+            <input type="text" id="loginName" list="adminNamesList" placeholder="Ketik atau pilih nama admin..."
+              required autocomplete="name">
+          </div>
+          <datalist id="adminNamesList">
+            <option value="Resky Amelia">Admin Bagian Keuangan & Payroll</option>
+            <option value="Nursya">Admin Privat: Kritik & Saran</option>
+            <option value="Kak Aisyah">Admin Privat: Guru Home-to-Home</option>
+            <option value="Adillah Nursaid">Admin Reguler: Kelas Kantor Pusat</option>
+            <option value="Annisa Nursaid">Admin Reguler: Kelas Kantor Pusat</option>
+            <option value="Marlina">Admin Pendaftaran & Master Data 3 Cabang</option>
+          </datalist>
+        </div>
+
+        <div class="login-field">
+          <label for="loginPassword">Kata Sandi (Password)</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="loginPassword" placeholder="Masukkan password admin..." required
+              autocomplete="current-password">
+            <button type="button" class="btn-toggle-pass" id="btnTogglePass" title="Lihat/Sembunyikan Password"
+              tabindex="-1">👁️</button>
+          </div>
+          <div class="login-password-hint">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login-action" id="btnLoginSubmit">
+          <span>Masuk ke Web Admin</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       2. WORKSPACE DASHBOARD INTERNAL (AUTHENTICATED VIEW)
+       ========================================================================== -->
+  <div class="admin-app" id="adminApp">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h2>RIZKY <span>PRIVAT</span></h2>
+          <span class="brand-badge">SIM Back-Office</span>
+        </div>
+      </div>
+
+      <!-- Active User Profile Card -->
+      <div class="sidebar-user-card">
+        <div class="user-avatar-circle" id="userAvatar">RA</div>
+        <div class="user-info">
+          <div class="user-name" id="currentUserName">Resky Amelia</div>
+          <div class="user-nim" id="currentUserNim">NIM: 10301</div>
+          <span class="role-badge role-admin-khusus" id="currentRoleBadge">Admin Khusus</span>
+        </div>
+      </div>
+
+      <!-- DYNAMIC MENU NAVIGATION - EXCLUSIVELY FILTERED PER ADMIN -->
+      <nav class="sidebar-nav">
+        <span class="nav-section-title">Menu Tugas Anda</span>
+
+        <!-- 1. MENUS FOR RESKY AMELIA (ADMIN BAGIAN KEUANGAN) -->
+        <a href="#keuangan-rizky" class="sidebar-link" data-view="view-keuangan-rizky" id="navKeuanganRizky">
+          <span class="link-icon">💼</span>
+          <span class="link-text">Keuangan Rizky Privat</span>
+          <span class="link-badge" style="background:#059669; color:white;">Kas & Profit</span>
+        </a>
+
+        <a href="#buku-kas" class="sidebar-link" data-view="view-buku-kas" id="navBukuKas">
+          <span class="link-icon">📖</span>
+          <span class="link-text">Buku Kas</span>
+          <span class="link-badge" style="background:#0F766E; color:white;">Arus Kas</span>
+        </a>
+
+        <a href="#payroll" class="sidebar-link" data-view="view-payroll" id="navPayroll">
+          <span class="link-icon">💰</span>
+          <span class="link-text">Penggajian Guru & Staf</span>
+          <span class="link-badge">Payroll</span>
+        </a>
+
+        <a href="#billing" class="sidebar-link" data-view="view-billing" id="navBilling">
+          <span class="link-icon">💳</span>
+          <span class="link-text">Fokus Penagihan</span>
+          <span class="link-badge">H-7 & Hari Ini</span>
+        </a>
+
+        <a href="#registrations" class="sidebar-link" data-view="view-registrations" id="navRegistrations">
+          <span class="link-icon">📥</span>
+          <span class="link-text">Validasi Pembayaran</span>
+          <span class="link-badge" id="badgeRegCount">Pendaftar</span>
+        </a>
+
+        <!-- 2. MENUS FOR ADILLAH NURSAID & ANNISA NURSAID (ADMIN REGULER KANTOR PUSAT) -->
+        <a href="#attendance-reguler" class="sidebar-link" data-view="view-attendance-reguler" id="navAttendanceReguler"
+          style="display: none;">
+          <span class="link-icon">📋</span>
+          <span class="link-text">Buku Absen Reguler</span>
+          <span class="link-badge">Maks 12 Siswa</span>
+        </a>
+
+        <a href="#guru-kelas" class="sidebar-link" data-view="view-guru-kelas" id="navGuruKelas" style="display: none;">
+          <span class="link-icon">👨‍🏫</span>
+          <span class="link-text">Jadwal Guru di Kelas</span>
+          <span class="link-badge">Kantor Pusat</span>
+        </a>
+
+        <a href="#room-quota" class="sidebar-link" data-view="view-room-quota" id="navRoomQuota" style="display: none;">
+          <span class="link-icon">🏫</span>
+          <span class="link-text">Ruang & Kuota Kelas</span>
+          <span class="link-badge">Kapasitas</span>
+        </a>
+
+        <!-- 3. MENUS FOR NURSYA (ADMIN PRIVAT - KRITIK & SARAN) -->
+        <a href="#feedback" class="sidebar-link" data-view="view-feedback" id="navFeedback" style="display: none;">
+          <span class="link-icon">💬</span>
+          <span class="link-text">Pengingat Evaluasi</span>
+          <span class="link-badge">3 Periode WA</span>
+        </a>
+
+        <a href="#feedback-logs" class="sidebar-link" data-view="view-feedback-logs" id="navFeedbackLogs"
+          style="display: none;">
+          <span class="link-icon">📝</span>
+          <span class="link-text">Log Balasan Ortu</span>
+          <span class="link-badge">Ulasan</span>
+        </a>
+
+        <a href="#privat-students" class="sidebar-link" data-view="view-privat-students" id="navPrivatStudents"
+          style="display: none;">
+          <span class="link-icon">⭐</span>
+          <span class="link-text">Siswa Privat Aktif</span>
+          <span class="link-badge">Monitoring</span>
+        </a>
+
+        <a href="#prospects" class="sidebar-link" data-view="view-prospects" id="navProspects" style="display: none;">
+          <span class="link-icon">🎯</span>
+          <span class="link-text">Calon Siswa & Promo</span>
+          <span class="link-badge">Tindak Lanjut</span>
+        </a>
+
+        <!-- 4. MENUS FOR KAK AISYAH (ADMIN PRIVAT - GURU HOME-TO-HOME) -->
+        <a href="#tutors-home" class="sidebar-link" data-view="view-tutors-home" id="navTutorsHome"
+          style="display: none;">
+          <span class="link-icon">🏡</span>
+          <span class="link-text">Guru Home-to-Home</span>
+          <span class="link-badge">Database Tutor</span>
+        </a>
+
+        <a href="#tutor-assignments" class="sidebar-link" data-view="view-tutor-assignments" id="navTutorAssignments"
+          style="display: none;">
+          <span class="link-icon">📍</span>
+          <span class="link-text">Penugasan Tutor</span>
+          <span class="link-badge">Matching Siswa</span>
+        </a>
+
+        <a href="#home-itinerary" class="sidebar-link" data-view="view-home-itinerary" id="navHomeItinerary"
+          style="display: none;">
+          <span class="link-icon">🗺️</span>
+          <span class="link-text">Jadwal Kunjungan</span>
+          <span class="link-badge">Hari Ini</span>
+        </a>
+
+        <!-- 5. MENUS FOR MARLINA (ADMIN PENDAFTARAN & MASTER DATA 3 CABANG) -->
+        <a href="#marlina-all-students" class="sidebar-link" data-view="view-marlina-all-students"
+          id="navMarlinaAllStudents" style="display: none;">
+          <span class="link-icon">📚</span>
+          <span class="link-text">Semua Data Siswa</span>
+          <span class="link-badge">Master 3 Cabang</span>
+        </a>
+
+        <a href="#marlina-new-regs" class="sidebar-link" data-view="view-marlina-new-regs" id="navMarlinaNewRegs"
+          style="display: none;">
+          <span class="link-icon">📥</span>
+          <span class="link-text">Siswa Baru Mendaftar</span>
+          <span class="link-badge" id="badgeMarlinaRegCount">0 Baru</span>
+        </a>
+
+        <a href="#marlina-completed" class="sidebar-link" data-view="view-marlina-completed-students"
+          id="navMarlinaCompleted" style="display: none;">
+          <span class="link-icon">🎓</span>
+          <span class="link-text">Siswa Selesai Les</span>
+          <span class="link-badge">Alumni</span>
+        </a>
+
+        <a href="#marlina-branch-stats" class="sidebar-link" data-view="view-marlina-branch-stats"
+          id="navMarlinaBranchStats" style="display: none;">
+          <span class="link-icon">🏢</span>
+          <span class="link-text">Rekapitulasi 3 Cabang</span>
+          <span class="link-badge">Statistik</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank" class="btn-open-portal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+          <span>Buka Portal Ortu</span>
+        </a>
+
+        <button type="button" class="btn-logout" id="btnLogout">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Keluar / Ganti Akun</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-sidebar-toggle" id="mobileSidebarBtn"
+            onclick="document.getElementById('adminSidebar').classList.toggle('open')" aria-label="Buka Menu">☰</button>
+          <h1 class="page-headline" id="pageHeadline">Dashboard Tugas</h1>
+
+          <!-- Global Branch Filter -->
+          <select class="branch-filter-select" id="branchFilterSelect" aria-label="Filter Cabang">
+            <option value="ALL">🏢 Semua Cabang (3 Lokasi)</option>
+            <option value="Cabang 1">Cabang 1 (Pusat - Jl. Aeropala)</option>
+            <option value="Cabang 2">Cabang 2 (Jl. Daeng Tata komp. Hartaco)</option>
+            <option value="Cabang 3">Cabang 3 (Jl. Telkomas Raya BTP No 1)</option>
+          </select>
+        </div>
+
+        <div class="topbar-right">
+          <div class="admin-desk-badge">
+            <span id="adminJobTitleBadge">Tugas Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- Stats Summary Counters -->
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-info">
+              <div class="stat-label">Peringatan Tagihan H-7</div>
+              <div class="stat-value" id="statH7Val">0</div>
+              <div class="stat-sub">Selesai minggu depan</div>
+            </div>
+            <div class="stat-icon stat-amber">⚠️</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-info">
+              <div class="stat-label">Tagihan Jatuh Tempo Hari Ini</div>
+              <div class="stat-value" style="color: #EF4444;" id="statTodayVal">0</div>
+              <div class="stat-sub">Sesi habis hari ini</div>
+            </div>
+            <div class="stat-icon stat-red">🔴</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-info">
+              <div class="stat-label">Pendaftaran Baru</div>
+              <div class="stat-value" id="statPendingRegVal">0</div>
+              <div class="stat-sub">Menunggu validasi transfer</div>
+            </div>
+            <div class="stat-icon stat-orange">📥</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-info">
+              <div class="stat-label">Total Siswa Aktif</div>
+              <div class="stat-value" id="statActiveStudentsVal">0</div>
+              <div class="stat-sub">Semua cabang bimbingan</div>
+            </div>
+            <div class="stat-icon stat-emerald">🎓</div>
+          </div>
+        </div>
+
+        <!-- ====================================================================
+             A. MODUL KHUSUS: RESKY AMELIA (KEUANGAN & PAYROLL)
+             ==================================================================== -->
+        <!-- 0. SENTRAL UTAMA: KEUANGAN RIZKY PRIVAT (KAS, PENGHASILAN, PENGELUARAN, PROFIT & PENGGAJIAN) -->
+        <section class="view-panel" id="view-keuangan-rizky">
+          <!-- Header Card & Quick Actions -->
+          <div class="keuangan-header-card">
+            <div class="keuangan-header-info">
+              <div class="keuangan-title-pill">
+                <span class="live-pulse-dot"></span>
+                <span>SENTRAL KEUANGAN RESMI RIZKY PRIVAT</span>
+              </div>
+              <h2 class="keuangan-main-headline">Buku Kas, Penghasilan, Pengeluaran & Profitabilitas</h2>
+              <p class="keuangan-main-desc">
+                Sistem keuangan real-time 3 cabang Rizky Privat. Kas terpotong otomatis saat dilakukan penggajian
+                guru/karyawan, dan bertambah otomatis saat ada pemasukan les siswa atau pendaftaran baru.
+              </p>
+            </div>
+            <div class="keuangan-action-buttons">
+              <button type="button" class="btn-keuangan-action btn-add-income" onclick="window.openAddIncomeModal()">
+                <span>➕ Catat Pemasukan Kas</span>
+              </button>
+              <button type="button" class="btn-keuangan-action btn-add-expense" onclick="window.openAddExpenseModal()">
+                <span>➖ Catat Pengeluaran Kas</span>
+              </button>
+              <button type="button" class="btn-keuangan-action btn-print-report" onclick="window.printFinanceSummary()">
+                <span>🖨️ Cetak Buku Kas</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Kartu Metrik Keuangan Real-Time -->
+          <div class="finance-metrics-grid">
+            <!-- 1. Saldo Kas Aktif -->
+            <div class="finance-card finance-card-cash">
+              <div class="fcard-top">
+                <div class="fcard-badge-status">
+                  <span class="status-indicator-dot"></span>
+                  <span style="color:#C2410C;">Kas Aktif Real-Time</span>
+                </div>
+                <div class="fcard-icon-bubble">💵</div>
+              </div>
+              <div class="fcard-label">TOTAL SALDO KAS RIZKY PRIVAT</div>
+              <div class="fcard-value-hero" id="financeCashBalance">Rp 0</div>
+              <div class="fcard-meta">
+                <span class="meta-tag safe">Likuid & Siap Digunakan</span>
+                <span class="meta-desc">Berkurang saat gaji, bertambah saat ada pembayaran</span>
+              </div>
+            </div>
+
+            <!-- 2. Total Penghasilan -->
+            <div class="finance-card finance-card-income">
+              <div class="fcard-top">
+                <div class="fcard-badge-status income-badge">
+                  <span>📈 Uang Masuk</span>
+                </div>
+                <div class="fcard-icon-bubble">📥</div>
+              </div>
+              <div class="fcard-label">TOTAL PENGHASILAN (PEMASUKAN)</div>
+              <div class="fcard-value" style="color: #059669;" id="financeTotalIncome">Rp 0</div>
+              <div class="fcard-meta">
+                <span class="meta-sub" id="financeIncomeCount">0 Transaksi Pemasukan</span>
+                <span class="meta-desc">Akumulasi SPP, bimbel privat & pendaftaran</span>
+              </div>
+            </div>
+
+            <!-- 3. Total Pengeluaran -->
+            <div class="finance-card finance-card-expense">
+              <div class="fcard-top">
+                <div class="fcard-badge-status expense-badge">
+                  <span>📉 Uang Keluar</span>
+                </div>
+                <div class="fcard-icon-bubble">📤</div>
+              </div>
+              <div class="fcard-label">TOTAL PENGELUARAN</div>
+              <div class="fcard-value" style="color: #DC2626;" id="financeTotalExpense">Rp 0</div>
+              <div class="fcard-meta">
+                <span class="meta-sub" id="financeExpenseCount">0 Transaksi Pengeluaran</span>
+                <span class="meta-desc">Gaji karyawan, honor guru & operasional</span>
+              </div>
+            </div>
+
+            <!-- 4. Profit Bersih -->
+            <div class="finance-card finance-card-profit">
+              <div class="fcard-top">
+                <div class="fcard-badge-status profit-badge">
+                  <span id="financeMarginRate">Margin: 0%</span>
+                </div>
+                <div class="fcard-icon-bubble">💎</div>
+              </div>
+              <div class="fcard-label">PROFIT BERSIH (LABA BERSIH)</div>
+              <div class="fcard-value" style="color: #2563EB;" id="financeNetProfit">Rp 0</div>
+              <div class="fcard-meta">
+                <span class="meta-sub" id="financeProfitStatus">Penghasilan - Pengeluaran</span>
+                <span class="meta-desc">Keuntungan bersih operasional bimbel</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Penggajian Karyawan & Guru Cepat -->
+          <div class="sheet-card" style="margin-bottom: 24px;">
+            <div class="sheet-header" style="background: #FFFDF8; border-bottom: 1.5px solid #FED7AA;">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-orange"></span>
+                <h3 class="sheet-title" style="color: #9A3412;">⚡ Penggajian Karyawan & Guru Les (Potong Kas Otomatis)
+                </h3>
+                <span class="sheet-count-tag" id="countPendingPayrollBadge"
+                  style="background: #FFEDD5; color: #C2410C;">0 Menunggu Digaji</span>
+              </div>
+              <div class="sheet-actions">
+                <button type="button" class="btn-modal-save"
+                  style="background: #EA580C; padding: 7px 14px; font-size: 0.82rem;"
+                  onclick="window.openAddEmployeeModal()">
+                  + Tambah Karyawan / Guru
+                </button>
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableKeuanganPayroll">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Staf</th>
+                    <th>Nama Karyawan / Guru</th>
+                    <th>Jabatan & Cabang</th>
+                    <th style="text-align: center;">Sesi / Jam Kerja</th>
+                    <th>Rate / Sesi</th>
+                    <th>Transport & Bonus</th>
+                    <th>Total Gaji (Rp)</th>
+                    <th>Status Pencairan</th>
+                    <th style="text-align: center;">Tindakan Penggajian</th>
+                  </tr>
+                </thead>
+                <tbody id="tableKeuanganPayrollBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Ringkasan Akses Cepat ke Menu Khusus Buku Kas -->
+          <div class="sheet-card"
+            style="padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <h3 class="sheet-title" style="margin-bottom: 4px;">📖 Buku Kas & Riwayat Arus Kas Masuk/Keluar</h3>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">
+                Rekap pembayaran SPP per cabang dan riwayat arus kas kini tersedia di menu khusus <strong>Buku
+                  Kas</strong>. Klik keterangan cabang untuk melihat seluruh daftar pembayar.
+              </p>
+            </div>
+            <button type="button" class="btn-keuangan-action btn-add-income"
+              onclick="document.getElementById('navBukuKas').click()">
+              <span>📖 Buka Menu Buku Kas</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 0B. MENU KHUSUS: BUKU KAS & RIWAYAT ARUS KAS (RESKY AMELIA) -->
+        <section class="view-panel" id="view-buku-kas">
+          <div class="keuangan-header-card" style="margin-bottom: 20px;">
+            <div class="keuangan-header-info">
+              <div class="keuangan-title-pill">
+                <span class="live-pulse-dot"></span>
+                <span>MENU KHUSUS BUKU KAS RIZKY PRIVAT</span>
+              </div>
+              <h2 class="keuangan-main-headline">Buku Kas & Riwayat Arus Kas Masuk/Keluar</h2>
+              <p class="keuangan-main-desc">
+                Klik pada kolom <strong>Keterangan / Rincian</strong> (contoh: <em>Pembayaran SPP - Cabang 1</em>) untuk
+                melihat seluruh daftar pembayar SPP pada cabang tersebut.
+              </p>
+            </div>
+            <div class="keuangan-action-buttons">
+              <button type="button" class="btn-keuangan-action btn-add-income" onclick="window.openAddIncomeModal()">
+                <span>➕ Catat Pemasukan Kas</span>
+              </button>
+              <button type="button" class="btn-keuangan-action btn-add-expense" onclick="window.openAddExpenseModal()">
+                <span>➖ Catat Pengeluaran Kas</span>
+              </button>
+              <button type="button" class="btn-keuangan-action btn-print-report" onclick="window.printFinanceSummary()">
+                <span>🖨️ Cetak Buku Kas</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ringkasan Status Masa Aktif & Pembayaran SPP Per Cabang (Fitur 6) -->
+          <div class="branch-summary-grid" id="branchSummaryCards"></div>
+
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-green"></span>
+                <h3 class="sheet-title">📖 Buku Kas & Riwayat Arus Kas Masuk/Keluar Rizky Privat</h3>
+                <span class="sheet-count-tag" id="countLedgerBadge">0 Catatan</span>
+              </div>
+              <div class="sheet-actions">
+                <div class="finance-filter-tabs">
+                  <button type="button" class="tab-pill active" id="filterTabAll"
+                    onclick="window.setFinanceFilter('ALL', this)">Semua Transaksi</button>
+                  <button type="button" class="tab-pill" id="filterTabIncome"
+                    onclick="window.setFinanceFilter('Pemasukan', this)">🟢 Pemasukan (+)</button>
+                  <button type="button" class="tab-pill" id="filterTabExpense"
+                    onclick="window.setFinanceFilter('Pengeluaran', this)">🔴 Pengeluaran (-)</button>
+                </div>
+                <input type="text" class="sheet-search-input" id="searchFinanceLedger"
+                  placeholder="Cari cabang / keterangan..." onkeyup="window.filterFinanceLedger(this.value)">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableFinanceLedger">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>Waktu & Tanggal</th>
+                    <th>No. Transaksi</th>
+                    <th>Jenis Arus Kas</th>
+                    <th>Kategori Transaksi</th>
+                    <th>Keterangan / Rincian</th>
+                    <th>Nominal (Rp)</th>
+                    <th>Saldo Kas Setelahnya</th>
+                    <th>Dicatat Oleh</th>
+                  </tr>
+                </thead>
+                <tbody id="tableFinanceLedgerBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 1. Fokus Penagihan H-7 & Hari Ini -->
+        <section class="view-panel" id="view-billing">
+          <!-- Tabel 1: H-7 -->
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-amber"></span>
+                <h3 class="sheet-title">Tabel 1: Peringatan Tagihan H-7 (Selesai Minggu Depan)</h3>
+                <span class="sheet-count-tag" id="countBadgeH7">0 Siswa</span>
+              </div>
+              <div class="sheet-actions">
+                <input type="text" class="sheet-search-input" placeholder="Cari siswa / mapel..."
+                  onkeyup="filterTable(this, 'tableH7Body')">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableH7">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Siswa</th>
+                    <th>Nama Lengkap Siswa</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Cabang</th>
+                    <th>Sisa Sesi</th>
+                    <th>Tanggal Akhir Les</th>
+                    <th>Status</th>
+                    <th style="text-align: center;">Aksi Tagihan</th>
+                  </tr>
+                </thead>
+                <tbody id="tableH7Body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tabel 2: Hari Ini -->
+          <div class="sheet-card">
+            <div class="sheet-header" style="background: #FFFBFB;">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-red"></span>
+                <h3 class="sheet-title" style="color: #B91C1C;">Tabel 2: Peringatan Tagihan Hari Ini (Jatuh Tempo / Sesi
+                  Terakhir)</h3>
+                <span class="sheet-count-tag" id="countBadgeToday" style="background: #FEE2E2; color: #DC2626;">0
+                  Siswa</span>
+              </div>
+              <div class="sheet-actions">
+                <input type="text" class="sheet-search-input" placeholder="Cari siswa / mapel..."
+                  onkeyup="filterTable(this, 'tableTodayBody')">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableToday">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Siswa</th>
+                    <th>Nama Lengkap Siswa</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Cabang</th>
+                    <th>Status Sesi</th>
+                    <th>Jatuh Tempo</th>
+                    <th>Status</th>
+                    <th style="text-align: center;">Aksi Tagihan</th>
+                  </tr>
+                </thead>
+                <tbody id="tableTodayBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Validasi Pembayaran Pendaftaran Baru (Resky Amelia) -->
+        <section class="view-panel" id="view-registrations">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-orange"></span>
+                <h3 class="sheet-title">Daftar Pendaftar Baru dari Portal Terpusat (Klik untuk Validasi)</h3>
+                <span class="sheet-count-tag" id="countBadgeRegistrations">0 Pendaftar</span>
+              </div>
+              <div class="sheet-actions">
+                <input type="text" class="sheet-search-input" placeholder="Cari pendaftar..."
+                  onkeyup="filterTable(this, 'tableRegistrationsBody')">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableRegistrations">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>No. Registrasi</th>
+                    <th>Nama Siswa & Sekolah</th>
+                    <th>Mata Pelajaran yang Dipilih</th>
+                    <th>Cabang</th>
+                    <th>Paket Les</th>
+                    <th>Tanggal Mulai</th>
+                    <th>Status Pembayaran</th>
+                    <th style="text-align: center;">Tindakan</th>
+                  </tr>
+                </thead>
+                <tbody id="tableRegistrationsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Penggajian Guru Les / Payroll (Resky Amelia) -->
+        <section class="view-panel" id="view-payroll">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-green"></span>
+                <h3 class="sheet-title">Sistem Penggajian Guru Les (Honor Tutor Periode Bulan Ini)</h3>
+                <span class="sheet-count-tag" id="countBadgePayroll">0 Guru</span>
+              </div>
+              <div class="sheet-actions">
+                <button type="button" class="btn-modal-save"
+                  style="background: #EA580C; padding: 7px 14px; font-size: 0.82rem;"
+                  onclick="window.openAddEmployeeModal()">
+                  + Tambah Karyawan / Guru
+                </button>
+                <input type="text" class="sheet-search-input" placeholder="Cari nama guru..."
+                  onkeyup="filterTable(this, 'tablePayrollBody')">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tablePayroll">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Guru</th>
+                    <th>Nama Guru & Spesialisasi</th>
+                    <th>Cabang</th>
+                    <th style="text-align: center;">Sesi Mengajar</th>
+                    <th>Rate / Sesi</th>
+                    <th>Total Honor + Transport</th>
+                    <th>Status Gaji</th>
+                    <th style="text-align: center;">Aksi Payroll</th>
+                  </tr>
+                </thead>
+                <tbody id="tablePayrollBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Laporan Arus Kas (Resky Amelia) -->
+        <section class="view-panel" id="view-cashflow">
+          <div class="sheet-card" style="padding: 24px;">
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 18px;">📊 Rekapitulasi Arus Kas Bimbel Rizky
+              Privat</h3>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+              <div style="background: #ECFDF5; border: 1.5px solid #A7F3D0; border-radius: 12px; padding: 20px;">
+                <span style="font-size: 0.8rem; font-weight: 800; color: #047857; text-transform: uppercase;">Total
+                  Pemasukan Les Siswa</span>
+                <div style="font-size: 1.8rem; font-weight: 900; color: #065F46; margin-top: 6px;" id="cashflowIncome">
+                  Rp 0</div>
+                <span style="font-size: 0.75rem; color: #047857;">Dari pembayaran siswa terverifikasi</span>
+              </div>
+
+              <div style="background: #FEF2F2; border: 1.5px solid #FECDD3; border-radius: 12px; padding: 20px;">
+                <span style="font-size: 0.8rem; font-weight: 800; color: #B91C1C; text-transform: uppercase;">Total
+                  Pengeluaran Gaji Guru</span>
+                <div style="font-size: 1.8rem; font-weight: 900; color: #991B1B; margin-top: 6px;" id="cashflowExpense">
+                  Rp 0</div>
+                <span style="font-size: 0.75rem; color: #B91C1C;">Honor sesi mengajar & transport tutor</span>
+              </div>
+
+              <div style="background: #FFF4EC; border: 1.5px solid #FED7AA; border-radius: 12px; padding: 20px;">
+                <span style="font-size: 0.8rem; font-weight: 800; color: #C2410C; text-transform: uppercase;">Laba
+                  Bersih Operasional</span>
+                <div style="font-size: 1.8rem; font-weight: 900; color: #EA580C; margin-top: 6px;" id="cashflowProfit">
+                  Rp 0</div>
+                <span style="font-size: 0.75rem; color: #C2410C;">Saldo kas bersih periode berjalan</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             B. MODUL KHUSUS: ADILLAH NURSAID & ANNISA NURSAID (KELAS REGULER)
+             ==================================================================== -->
+        <!-- 1. Presensi Absensi Siswa Kelas Reguler (Kantor Pusat) -->
+        <section class="view-panel" id="view-attendance-reguler">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-orange"></span>
+                <h3 class="sheet-title">Presensi Kelas Reguler Kantor Pusat (Maksimal 12 Siswa/Sesi)</h3>
+                <span class="sheet-count-tag" id="countBadgeRegulerAttendance">0 Siswa</span>
+              </div>
+              <div class="sheet-actions">
+                <select class="branch-filter-select" id="regulerSessionFilter">
+                  <option value="14:00 WITA" selected>Sesi 14:00 WITA (Siang)</option>
+                  <option value="10:00 WITA">Sesi 10:00 WITA (Pagi)</option>
+                  <option value="11:00 WITA">Sesi 11:00 WITA (Siang)</option>
+                  <option value="15:15 WITA">Sesi 15:15 WITA (Sore)</option>
+                  <option value="16:30 WITA">Sesi 16:30 WITA (Sore)</option>
+                </select>
+                <input type="text" class="sheet-search-input" placeholder="Cari nama siswa / mapel..."
+                  onkeyup="filterTable(this, 'tableRegulerAttendanceBody')">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableRegulerAttendance">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Siswa</th>
+                    <th>Nama Siswa & Sekolah</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Ruang Kelas</th>
+                    <th>Guru Pengajar</th>
+                    <th>Sisa Sesi</th>
+                    <th>Kehadiran</th>
+                    <th style="text-align: center;">Aksi Presensi</th>
+                  </tr>
+                </thead>
+                <tbody id="tableRegulerAttendanceBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Jadwal & Presensi Guru di Kelas Hari Ini -->
+        <section class="view-panel" id="view-guru-kelas">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-green"></span>
+                <h3 class="sheet-title">Jadwal & Kehadiran Guru Mengajar di Kelas Kantor Pusat Hari Ini</h3>
+                <span class="sheet-count-tag" id="countBadgeGuruKelas">0 Guru</span>
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableGuruKelas">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>Nama Guru Pengajar</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Ruangan Kelas</th>
+                    <th>Sesi Jam Belajar</th>
+                    <th style="text-align: center;">Jumlah Siswa</th>
+                    <th>Status Guru</th>
+                    <th style="text-align: center;">Aksi Kelola</th>
+                  </tr>
+                </thead>
+                <tbody id="tableGuruKelasBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Monitoring Ruangan & Kuota Kelas (Maks. 12 Siswa) -->
+        <section class="view-panel" id="view-room-quota">
+          <div class="sheet-card" style="padding: 24px;">
+            <div
+              style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+              <div>
+                <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 4px;">🏫 Status Ruangan & Kapasitas Kelas
+                  (3–4 Kelas/Cabang • Maks. 12 Siswa/Kelas)</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0;">Setiap kantor beroperasi dalam
+                  <strong>5 Sesi Harian</strong> (10:00, 11:00, 14:00, 15:15, 16:30 WITA) dengan kapasitas 12 siswa per
+                  kelas.
+                </p>
+              </div>
+              <span class="cell-badge badge-package" style="font-size: 0.85rem; padding: 6px 14px;">5 Sesi/Hari • 4
+                Kelas Pusat</span>
+            </div>
+            <div id="roomQuotaGrid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;"></div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             C. MODUL KHUSUS: NURSYA (ADMIN PRIVAT - KRITIK & SARAN)
+             ==================================================================== -->
+        <!-- 1. Jadwal Pengingat WhatsApp Kritik & Saran (3 Periode) -->
+        <section class="view-panel" id="view-feedback">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-amber"></span>
+                <h3 class="sheet-title">Jadwal Pengiriman WhatsApp Kritik & Saran (3 Periode Les)</h3>
+                <span class="sheet-count-tag" id="countBadgeFeedback">0 Siswa</span>
+              </div>
+              <div class="sheet-actions">
+                <input type="text" class="sheet-search-input" placeholder="Cari nama siswa / mapel..."
+                  onkeyup="filterTable(this, 'tableFeedbackBody')">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableFeedback">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Siswa</th>
+                    <th>Nama Siswa & Kontak Ortu</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Cabang</th>
+                    <th>Periode Evaluasi</th>
+                    <th>Progres Pertemuan</th>
+                    <th style="text-align: center;">Tindakan Evaluasi</th>
+                  </tr>
+                </thead>
+                <tbody id="tableFeedbackBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Kotak Masuk & Log Balasan Ortu (Nursya) -->
+        <section class="view-panel" id="view-feedback-logs">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-green"></span>
+                <h3 class="sheet-title">Kotak Masuk & Log Ulasan Orang Tua yang Sudah Diterima</h3>
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableFeedbackLogs">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>Nama Siswa & Orang Tua</th>
+                    <th>Cabang</th>
+                    <th>Periode Les</th>
+                    <th>Rating Kepuasan</th>
+                    <th>Isi Ulasan / Saran Orang Tua</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tableFeedbackLogsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Siswa Privat Aktif untuk Nursya -->
+        <section class="view-panel" id="view-privat-students">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-orange"></span>
+                <h3 class="sheet-title">Daftar Siswa Bimbingan Privat Aktif untuk Evaluasi Mutu</h3>
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tablePrivatStudents">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Siswa</th>
+                    <th>Nama Lengkap Siswa</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Cabang</th>
+                    <th>Tutor Pembimbing</th>
+                    <th>Pertemuan Selesai</th>
+                    <th style="text-align: center;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tablePrivatStudentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Daftar Calon Siswa untuk Tindak Lanjut Promo (Nursya) -->
+        <section class="view-panel" id="view-prospects">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-amber"></span>
+                <h3 class="sheet-title">?? Daftar Calon Siswa (Prospek Tindak Lanjut Promo)</h3>
+                <span class="sheet-count-tag" id="countProspectsBadge">0 Prospek</span>
+              </div>
+              <div class="sheet-actions">
+                <input type="text" class="sheet-search-input" placeholder="Cari calon siswa / cabang..."
+                  onkeyup="filterTable(this, 'tableProspectsBody')">
+                <button type="button" class="btn-modal-save"
+                  style="background: #2563EB; padding: 7px 14px; font-size: 0.82rem;"
+                  onclick="window.openAddProspectModal()">+ Tambah Prospek</button>
+              </div>
+            </div>
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableProspects">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Prospek</th>
+                    <th>Nama Calon Siswa / Ortu</th>
+                    <th>No. WhatsApp</th>
+                    <th>Cabang Diminati</th>
+                    <th>Kebutuhan Program</th>
+                    <th>Status Follow-Up</th>
+                    <th style="text-align: center;">Tindak Lanjut Promo</th>
+                  </tr>
+                </thead>
+                <tbody id="tableProspectsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             D. MODUL KHUSUS: KAK AISYAH (GURU HOME-TO-HOME & MATCHING)
+             ==================================================================== -->
+        <!-- 1. Database Guru Les Privat Home-to-Home -->
+        <section class="view-panel" id="view-tutors-home">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-purple"></span>
+                <h3 class="sheet-title">Database Guru Les Privat Home-to-Home (Rumah ke Rumah)</h3>
+                <span class="sheet-count-tag" id="countBadgeHomeTutors">0 Guru</span>
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableHomeTutors">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Guru</th>
+                    <th>Nama Guru Home-to-Home</th>
+                    <th>Area / Wilayah Jangkauan</th>
+                    <th>Spesialisasi Mata Pelajaran</th>
+                    <th style="text-align: center;">Siswa Asuhan</th>
+                    <th>Status Mengajar</th>
+                    <th style="text-align: center;">Aksi Tutor</th>
+                  </tr>
+                </thead>
+                <tbody id="tableHomeTutorsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Penugasan Guru ke Siswa Baru (Matching) -->
+        <section class="view-panel" id="view-tutor-assignments">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-green"></span>
+                <h3 class="sheet-title">Penugasan Tutor Home-to-Home ke Rumah Siswa Privat</h3>
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableTutorAssignments">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>Nama Siswa & Alamat Rumah</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Cabang Terdekat</th>
+                    <th>Tutor yang Ditugaskan</th>
+                    <th>Jadwal Kunjungan</th>
+                    <th style="text-align: center;">Aksi Penugasan</th>
+                  </tr>
+                </thead>
+                <tbody id="tableTutorAssignmentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Jadwal Kunjungan Rumah Hari Ini -->
+        <section class="view-panel" id="view-home-itinerary">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-purple"></span>
+                <h3 class="sheet-title">Jadwal Kunjungan Rumah Tutor Hari Ini & Laporan Sesi</h3>
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableHomeItinerary">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>Tutor yang Mengajar</th>
+                    <th>Siswa yang Dikunjungi</th>
+                    <th>Alamat Rumah Siswa</th>
+                    <th>Jam Sesi Kunjungan</th>
+                    <th>Status Kunjungan</th>
+                  </tr>
+                </thead>
+                <tbody id="tableHomeItineraryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             E. MODUL KHUSUS: MARLINA (ADMIN PENDAFTARAN & MASTER DATA 3 CABANG)
+             ==================================================================== -->
+        <!-- 1. Master Data Semua Siswa (3 Cabang) -->
+        <section class="view-panel" id="view-marlina-all-students">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-teal" style="background:#0D9488;"></span>
+                <h3 class="sheet-title">Master Data Semua Siswa Rizky Privat (3 Cabang Bimbingan)</h3>
+                <span class="sheet-count-tag" id="countBadgeMarlinaAllStudents"
+                  style="background:#CCFBF1; color:#0F766E;">0 Siswa</span>
+              </div>
+              <div class="sheet-actions">
+                <button type="button" class="btn-modal-save"
+                  style="background:#0D9488; padding:7px 14px; font-size:0.85rem;"
+                  onclick="openMarlinaAddStudentModal()">
+                  + Tambah Siswa Manual
+                </button>
+                <input type="text" class="sheet-search-input" placeholder="Cari siswa / mapel / sekolah..."
+                  onkeyup="filterTable(this, 'tableMarlinaAllStudentsBody')">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableMarlinaAllStudents">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Siswa</th>
+                    <th>Nama Lengkap Siswa</th>
+                    <th>Asal Sekolah</th>
+                    <th>Kontak Ortu</th>
+                    <th>Cabang Belajar</th>
+                    <th>Mata Pelajaran yang Diambil</th>
+                    <th>Paket & Jam Sesi</th>
+                    <th style="text-align: center;">Sisa Sesi</th>
+                    <th>Status Les</th>
+                    <th style="text-align: center;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tableMarlinaAllStudentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Semua Data Siswa yang Baru Mendaftar (3 Cabang) -->
+        <section class="view-panel" id="view-marlina-new-regs">
+          <div id="marlinaNewRegAlert" style="display:none; background:#FFFBEB; border:1.5px solid #FDE68A; color:#92400E; border-radius:12px; padding:14px 18px; margin-bottom:16px; font-weight:700; align-items:center; justify-content:space-between; gap:12px;">
+            <span id="marlinaNewRegAlertText">🔔 Ada pendaftar siswa baru menunggu konfirmasi!</span>
+          </div>
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-orange"></span>
+                <h3 class="sheet-title">Data Siswa yang Baru Mendaftar dari Portal (3 Cabang)</h3>
+                <span class="sheet-count-tag" id="countBadgeMarlinaNewRegs" style="background:#FEF3C7; color:#B45309;">0
+                  Pendaftar</span>
+              </div>
+              <div class="sheet-actions">
+                <input type="text" class="sheet-search-input" placeholder="Cari pendaftar baru..."
+                  onkeyup="filterTable(this, 'tableMarlinaNewRegsBody')">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableMarlinaNewRegs">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>No. Registrasi</th>
+                    <th>Nama Siswa & Sekolah</th>
+                    <th>Kontak WhatsApp</th>
+                    <th>Mata Pelajaran yang Dipilih</th>
+                    <th>Pilihan Cabang</th>
+                    <th>Paket & Jam Sesi WITA</th>
+                    <th>Bukti Pembayaran</th>
+                    <th>Status Pendaftaran</th>
+                    <th style="text-align: center;">Tindakan Admin</th>
+                  </tr>
+                </thead>
+                <tbody id="tableMarlinaNewRegsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Semua Data Siswa yang Telah Selesai Lesnya (Alumni 3 Cabang) -->
+        <section class="view-panel" id="view-marlina-completed-students">
+          <div class="sheet-card">
+            <div class="sheet-header">
+              <div class="sheet-title-group">
+                <span class="sheet-badge-dot dot-green"></span>
+                <h3 class="sheet-title">Data Semua Siswa yang Telah Selesai Les (Alumni Rizky Privat - 3 Cabang)</h3>
+                <span class="sheet-count-tag" id="countBadgeMarlinaCompleted"
+                  style="background:#DCFCE7; color:#15803D;">0 Alumni</span>
+              </div>
+              <div class="sheet-actions">
+                <input type="text" class="sheet-search-input" placeholder="Cari data alumni..."
+                  onkeyup="filterTable(this, 'tableMarlinaCompletedBody')">
+              </div>
+            </div>
+
+            <div class="sheet-table-wrapper">
+              <table class="spreadsheet-table" id="tableMarlinaCompleted">
+                <thead>
+                  <tr>
+                    <th style="width: 45px;">No</th>
+                    <th>ID Alumni</th>
+                    <th>Nama Siswa & Sekolah</th>
+                    <th>Kontak Ortu</th>
+                    <th>Cabang Bimbingan</th>
+                    <th>Mata Pelajaran yang Selesai</th>
+                    <th style="text-align: center;">Total Sesi Selesai</th>
+                    <th>Tanggal Selesai</th>
+                    <th>Catatan Kelulusan / Prestasi</th>
+                    <th style="text-align: center;">Aksi Lanjutan</th>
+                  </tr>
+                </thead>
+                <tbody id="tableMarlinaCompletedBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Rekapitulasi & Statistik 3 Cabang -->
+        <section class="view-panel" id="view-marlina-branch-stats">
+          <div class="sheet-card" style="padding: 24px;">
+            <div class="sheet-header" style="margin-bottom: 20px; border-bottom: none; padding: 0;">
+              <div>
+                <h3 style="font-size: 1.25rem; font-weight: 800; color: #1E293B;">🏢 Rekapitulasi & Distribusi Siswa di
+                  3 Cabang Bimbingan</h3>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 4px;">Monitoring menyeluruh kuota,
+                  pendaftar baru, dan siswa aktif di seluruh unit cabang.</p>
+              </div>
+              <span class="sheet-count-tag" style="background: #E0E7FF; color: #4338CA;">Terintegrasi 3 Cabang</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;" id="marlinaBranchCardsGrid">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================================================
+       INTERACTIVE ACTION MODALS (FOR RESOLVING WORK ON CLICK)
+       ========================================================================== -->
+
+  <!-- 1. MODAL KELOLA TAGIHAN (RESKY AMELIA) -->
+  <div class="admin-modal-overlay" id="actionModalBilling" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">💳 Kelola Tagihan & Perpanjangan Les</h3>
+        <button type="button" onclick="closeModal('actionModalBilling')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveBillingAction(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="bModalStudentId">
+          <div class="modal-info-summary">
+            <div><strong>Nama Siswa:</strong> <span id="bModalName">-</span></div>
+            <div><strong>Asal Sekolah:</strong> <span id="bModalSchool">-</span></div>
+            <div><strong>Mata Pelajaran:</strong> <span id="bModalMapel"
+                style="color:var(--primary); font-weight:800;">-</span></div>
+            <div><strong>Paket Les:</strong> <span id="bModalPackage">-</span></div>
+            <div><strong>Sisa Pertemuan:</strong> <span id="bModalSessions"
+                style="color:#DC2626; font-weight:800;">-</span></div>
+            <div><strong>Jatuh Tempo:</strong> <span id="bModalDueDate">-</span></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="bModalStatus">Ubah Status Tagihan</label>
+            <select id="bModalStatus">
+              <option value="H-7">Peringatan Tagihan H-7 (Selesai Minggu Depan)</option>
+              <option value="Hari Ini">Tagihan Jatuh Tempo Hari Ini</option>
+              <option value="Aman">Lunas / Paket Diperpanjang (Status Aman)</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 18px;">
+            <label for="bModalAddSessions">Tambah Sesi Perpanjangan (Jika Ortu Bayar)</label>
+            <select id="bModalAddSessions">
+              <option value="0">Tidak Tambah Sesi (Hanya Update Status)</option>
+              <option value="8">+8 Pertemuan (Paket 1 Bulan Reguler)</option>
+              <option value="12">+12 Pertemuan (Paket 1 Bulan Intensif)</option>
+              <option value="24">+24 Pertemuan (Paket Multi-Bulan)</option>
+            </select>
+          </div>
+
+          <div>
+            <a href="#" id="bModalWaLink" target="_blank" class="btn-wa-shortcut"
+              style="width:100%; justify-content:center; padding:10px; font-size:0.9rem;">
+              <span>💬 Kirim Rincian Tagihan Resmi via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalBilling')">Batal</button>
+          <button type="submit" class="btn-modal-save">Simpan Perubahan Tagihan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. MODAL VALIDASI PENDAFTARAN (RESKY AMELIA) -->
+  <div class="admin-modal-overlay" id="actionModalValidate" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">📥 Validasi Pendaftaran & Bukti Transfer</h3>
+        <button type="button" onclick="closeModal('actionModalValidate')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveValidateAction(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="vModalRegId">
+          <div class="modal-info-summary">
+            <div><strong>Nama Siswa:</strong> <span id="vModalName">-</span></div>
+            <div><strong>Sekolah / Kelas:</strong> <span id="vModalSchool">-</span></div>
+            <div><strong>Mata Pelajaran:</strong> <span id="vModalMapel"
+                style="color:var(--primary); font-weight:800;">-</span></div>
+            <div><strong>Cabang Pilihan:</strong> <span id="vModalBranch">-</span></div>
+            <div><strong>Paket Les:</strong> <span id="vModalPackage">-</span></div>
+            <div style="margin-top:6px; color:#059669; font-weight:700;">📄 File Bukti: <span
+                id="vModalProofFile">bukti.jpg</span></div>
+            <div id="vModalProofPreview" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="vModalStartDate">Tentukan Tanggal Mulai Bimbingan (Kalender)</label>
+            <input type="date" id="vModalStartDate" required>
+          </div>
+
+          <div
+            style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:8px; padding:12px; margin-bottom:16px;">
+            <div style="font-size:0.8rem; color:#1E40AF; font-weight:700;">Perkiraan Tanggal Akhir Les Otomatis:</div>
+            <div id="vModalEndDateCalc" style="font-size:1.1rem; font-weight:800; color:#1D4ED8; margin-top:2px;">📅 -
+            </div>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalValidate')">Batal</button>
+          <button type="submit" class="btn-modal-save" style="background:#10B981;">✓ Validasi & Aktifkan Siswa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. MODAL PAYROLL GURU (RESKY AMELIA) -->
+  <div class="admin-modal-overlay" id="actionModalPayroll" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">💰 Kelola Penggajian Karyawan & Guru (Payroll)</h3>
+        <button type="button" onclick="closeModal('actionModalPayroll')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="savePayrollAction(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="pModalIdGuru">
+          <div class="modal-info-summary">
+            <div><strong>Nama Staf / Guru:</strong> <span id="pModalName">-</span></div>
+            <div><strong>Penempatan:</strong> <span id="pModalBranch">-</span></div>
+            <div><strong>Total Sesi Mengajar:</strong> <span id="pModalSessions" style="font-weight:800;">-</span></div>
+            <div><strong>Rate Honor per Sesi:</strong> <span id="pModalRate">-</span></div>
+            <div><strong>Status Pencairan:</strong> <span id="pModalStatusText"
+                style="color:#D97706; font-weight:700;">-</span></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="pModalTransport">Tambahan Uang Transport / Bonus (Rp)</label>
+            <input type="number" id="pModalTransport" value="100000" step="10000">
+          </div>
+
+          <div
+            style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:10px; padding:16px; text-align:center; margin-bottom: 14px;">
+            <span style="font-size:0.8rem; font-weight:700; color:#047857;">TOTAL GAJI YANG AKAN DICAIRKAN:</span>
+            <div id="pModalTotalHonor" style="font-size:1.8rem; font-weight:900; color:#065F46;">Rp 0</div>
+            <div style="font-size: 0.76rem; color: #047857; margin-top: 4px;">
+              ⚠️ Pembayaran gaji ini akan <strong>otomatis memotong Saldo Kas Rizky Privat</strong> dan tercatat di Buku
+              Kas.
+            </div>
+          </div>
+
+          <div id="pModalRevertBox"
+            style="display: none; background: #FEF2F2; border: 1px solid #FECDD3; border-radius: 8px; padding: 12px; margin-top: 10px;">
+            <span style="font-size: 0.8rem; color: #991B1B; font-weight: 700;">Karyawan ini telah digaji. Ingin
+              membatalkan pembayaran?</span>
+            <button type="button" class="btn-modal-cancel"
+              style="background: white; border: 1px solid #FCA5A5; color: #DC2626; margin-top: 8px; width: 100%; font-weight: 800;"
+              onclick="window.cancelEmployeePayroll()">
+              ↩️ Batalkan Pembayaran (Kembalikan Uang ke Kas)
+            </button>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalPayroll')">Tutup</button>
+          <button type="submit" class="btn-modal-save" id="btnSubmitPayroll" style="background:#059669;">💸 Bayar Gaji
+            (Potong Kas Otomatis)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. MODAL PRESENSI SISWA (ADILLAH & ANNISA) -->
+  <div class="admin-modal-overlay" id="actionModalAttendance" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">📋 Input Presensi & Catatan Belajar Siswa</h3>
+        <button type="button" onclick="closeModal('actionModalAttendance')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveStudentAttendance(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="attModalStudentId">
+          <div class="modal-info-summary">
+            <div><strong>Nama Siswa:</strong> <span id="attModalName">-</span></div>
+            <div><strong>Asal Sekolah:</strong> <span id="attModalSchool">-</span></div>
+            <div><strong>Mata Pelajaran:</strong> <span id="attModalMapel"
+                style="color:var(--primary); font-weight:800;">-</span></div>
+            <div><strong>Sisa Kuota Sesi:</strong> <span id="attModalSessions" style="font-weight:800;">-</span></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="attModalStatus">Status Kehadiran Hari Ini</label>
+            <select id="attModalStatus">
+              <option value="Hadir">✓ Hadir di Kelas (Potong 1 Sesi)</option>
+              <option value="Izin">Izin (Tidak Potong Sesi)</option>
+              <option value="Sakit">Sakit (Tidak Potong Sesi)</option>
+              <option value="Alpa">Alpa / Tanpa Keterangan</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="attModalTopic">Topik / Bab Materi yang Dipelajari</label>
+            <input type="text" id="attModalTopic" placeholder="Contoh: Bab 4 Persamaan Aljabar & Latihan Soal">
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalAttendance')">Batal</button>
+          <button type="submit" class="btn-modal-save">Simpan Presensi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. MODAL KELOLA GURU KELAS (ADILLAH & ANNISA) -->
+  <div class="admin-modal-overlay" id="actionModalTeacher" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">👨‍🏫 Status Guru Mengajar di Kelas</h3>
+        <button type="button" onclick="closeModal('actionModalTeacher')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveClassTeacher(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="tModalScheduleId">
+          <div class="modal-info-summary">
+            <div><strong>Nama Guru:</strong> <span id="tModalName">-</span></div>
+            <div><strong>Mata Pelajaran:</strong> <span id="tModalSubject">-</span></div>
+            <div><strong>Ruangan Kelas:</strong> <span id="tModalRoom">-</span></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="tModalStatus">Status Kehadiran Guru di Kelas</label>
+            <select id="tModalStatus">
+              <option value="Hadir">✓ Hadir Mengajar di Ruang Kelas</option>
+              <option value="Belum Hadir">Belum Hadir / Dalam Perjalanan</option>
+              <option value="Izin / Guru Pengganti">Izin (Digantikan Guru Pengganti)</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalTeacher')">Batal</button>
+          <button type="submit" class="btn-modal-save">Simpan Status Guru</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. MODAL EVALUASI KRITIK & SARAN (NURSYA) -->
+  <div class="admin-modal-overlay" id="actionModalFeedback" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">💬 Catat Respon Kritik & Saran Ortu</h3>
+        <button type="button" onclick="closeModal('actionModalFeedback')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveFeedbackAction(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="fbModalStudentId">
+          <div class="modal-info-summary">
+            <div><strong>Nama Siswa:</strong> <span id="fbModalName">-</span></div>
+            <div><strong>Mata Pelajaran:</strong> <span id="fbModalMapel"
+                style="color:var(--primary); font-weight:800;">-</span></div>
+            <div><strong>Tutor Pembimbing:</strong> <span id="fbModalTutor">-</span></div>
+            <div><strong>Periode Evaluasi:</strong> <span id="fbModalPeriod"
+                style="color:#0284C7; font-weight:700;">-</span></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="fbModalRating">Rating Kepuasan Orang Tua</label>
+            <select id="fbModalRating">
+              <option value="5">⭐⭐⭐⭐⭐ Sangat Puas</option>
+              <option value="4">⭐⭐⭐⭐ Puas / Bagus</option>
+              <option value="3">⭐⭐⭐ Cukup / Ada Catatan</option>
+              <option value="2">⭐⭐ Kurang Puas</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="fbModalNotes">Masukan / Kritik & Saran dari Orang Tua</label>
+            <textarea id="fbModalNotes" rows="3"
+              placeholder="Tuliskan ulasan orang tua mengenai kenyamanan belajar anak dan tutor..."></textarea>
+          </div>
+
+          <div>
+            <a href="#" id="fbModalWaLink" target="_blank" class="btn-wa-shortcut"
+              style="width:100%; justify-content:center; padding:9px;">
+              <span>📲 Kirim Pesan Evaluasi via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalFeedback')">Batal</button>
+          <button type="submit" class="btn-modal-save">Simpan Ulasan Ortu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. MODAL PROFIL GURU HOME-TO-HOME (KAK AISYAH) -->
+  <div class="admin-modal-overlay" id="actionModalTutorProfile" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">🏡 Profil & Area Mengajar Guru Home-to-Home</h3>
+        <button type="button" onclick="closeModal('actionModalTutorProfile')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveTutorProfile(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="tpModalId">
+          <div class="modal-info-summary">
+            <div><strong>Nama Tutor:</strong> <span id="tpModalName">-</span></div>
+            <div><strong>Area Jangkauan:</strong> <span id="tpModalArea">-</span></div>
+            <div><strong>Spesialisasi Mapel:</strong> <span id="tpModalSubject">-</span></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="tpModalStatus">Status Mengajar Tutor</label>
+            <select id="tpModalStatus">
+              <option value="Aktif Mengajar">Aktif Mengajar Kunjungan Rumah</option>
+              <option value="Standby / Siap Ditugaskan">Standby (Siap Menerima Siswa Baru)</option>
+              <option value="Cuti Sementara">Cuti Sementara</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalTutorProfile')">Batal</button>
+          <button type="submit" class="btn-modal-save">Perbarui Status</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. MODAL MATCHING PENUGASAN TUTOR (KAK AISYAH) -->
+  <div class="admin-modal-overlay" id="actionModalMatching" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">📍 Penugasan Tutor ke Siswa Privat Baru</h3>
+        <button type="button" onclick="closeModal('actionModalMatching')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveTutorMatching(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="mModalStudentName">
+          <div class="modal-info-summary">
+            <div><strong>Nama Siswa:</strong> <span id="mModalDisplayName">-</span></div>
+            <div><strong>Alamat Rumah:</strong> <span id="mModalAddress">-</span></div>
+            <div><strong>Mata Pelajaran:</strong> <span id="mModalMapel"
+                style="color:var(--primary); font-weight:800;">-</span></div>
+            <div><strong>Cabang Terdekat:</strong> <span id="mModalBranch">-</span></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="mModalTutorSelect">Pilih Tutor Home-to-Home yang Ditugaskan</label>
+            <select id="mModalTutorSelect">
+              <option value="Kak Sarah Rahmawati">Kak Sarah Rahmawati (Spesialis SD & Calistung)</option>
+              <option value="Kak Fajar Nugraha">Kak Fajar Nugraha (Spesialis Matematika & IPA)</option>
+              <option value="Kak Ilham Ramadhan">Kak Ilham Ramadhan (Spesialis B. Inggris & IPS)</option>
+              <option value="Kak Dimas Prasetyo">Kak Dimas Prasetyo (Spesialis Hitung Cepat)</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="mModalSchedule">Jadwal Rutin Kunjungan ke Rumah</label>
+            <input type="text" id="mModalSchedule" placeholder="Contoh: Senin & Kamis (15:15 WITA)">
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalMatching')">Batal</button>
+          <button type="submit" class="btn-modal-save">Tetapkan Penugasan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODALS KHUSUS: MARLINA (ADMIN PENDAFTARAN & MASTER SISWA 3 CABANG)
+       ========================================================================== -->
+  <!-- 9. MODAL DETAIL & KELOLA MASTER SISWA (MARLINA) -->
+  <div class="admin-modal-overlay" id="actionModalMarlinaStudent" role="dialog" aria-modal="true">
+    <div class="admin-modal-box modal-lg">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">📚 Detail Profil & Master Data Siswa</h3>
+        <button type="button" onclick="closeModal('actionModalMarlinaStudent')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveMarlinaStudentModal(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="msModalStudentId">
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+            <div class="modal-field">
+              <label for="msModalName">Nama Lengkap Siswa</label>
+              <input type="text" id="msModalName" required>
+            </div>
+            <div class="modal-field">
+              <label for="msModalSchool">Kelas / Asal Sekolah</label>
+              <input type="text" id="msModalSchool" required>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+            <div class="modal-field">
+              <label for="msModalWa">Nomor WhatsApp Orang Tua</label>
+              <input type="text" id="msModalWa" required>
+            </div>
+            <div class="modal-field">
+              <label for="msModalBranch">Cabang Bimbingan Belajar</label>
+              <select id="msModalBranch" required>
+                <option value="Cabang 1 (Pusat - Jl. Aeropala)">Cabang 1 (Pusat - Jl. Aeropala)</option>
+                <option value="Cabang 2 (Jl. Daeng Tata komp. Hartaco)">Cabang 2 (Jl. Daeng Tata komp. Hartaco)</option>
+                <option value="Cabang 3 (Jl. Telkomas Raya BTP No 1)">Cabang 3 (Jl. Telkomas Raya BTP No 1)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+            <div class="modal-field">
+              <label for="msModalMapel">Mata Pelajaran yang Diambil</label>
+              <input type="text" id="msModalMapel" required>
+            </div>
+            <div class="modal-field">
+              <label for="msModalSession">Pilihan Sesi Jam Belajar (WITA)</label>
+              <select id="msModalSession">
+                <option value="10:00 WITA">10:00 WITA (Pagi)</option>
+                <option value="11:00 WITA">11:00 WITA (Siang)</option>
+                <option value="14:00 WITA">14:00 WITA (Siang)</option>
+                <option value="15:15 WITA">15:15 WITA (Sore)</option>
+                <option value="16:30 WITA">16:30 WITA (Sore)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:14px;">
+            <div class="modal-field">
+              <label for="msModalPackage">Paket Les</label>
+              <select id="msModalPackage">
+                <option value="Paket 8 Pertemuan/Bulan">Paket 8 Pertemuan/Bulan</option>
+                <option value="Paket 12 Pertemuan/Bulan">Paket 12 Pertemuan/Bulan</option>
+                <option value="Paket Multi-Bulan (16 - 48 Pertemuan)">Paket Multi-Bulan (16 - 48 Pertemuan)</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="msModalRemaining">Sisa Sesi</label>
+              <input type="number" id="msModalRemaining" min="0" max="60" required>
+            </div>
+            <div class="modal-field">
+              <label for="msModalTutor">Tutor Pembimbing</label>
+              <input type="text" id="msModalTutor" placeholder="Nama Guru / Tutor">
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; margin-top:16px;">
+            <a href="#" id="msModalWaLink" target="_blank" class="btn-wa-shortcut"
+              style="flex:1; justify-content:center; padding:10px;">
+              <span>📲 Hubungi Ortu via WhatsApp</span>
+            </a>
+            <button type="button" class="btn-modal-cancel"
+              style="background:#FEE2E2; color:#DC2626; border-color:#FECDD3; font-weight:700;"
+              onclick="markCurrentStudentAsCompleted()">
+              🎓 Tandai Telah Selesai Les (Pindah ke Alumni)
+            </button>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel"
+            onclick="closeModal('actionModalMarlinaStudent')">Tutup</button>
+          <button type="submit" class="btn-modal-save" style="background:#0D9488;">Simpan Perubahan Siswa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 10. MODAL PROSES PENDAFTAR BARU 3 CABANG (MARLINA) -->
+  <div class="admin-modal-overlay" id="actionModalMarlinaNewReg" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">📥 Proses & Konfirmasi Pendaftar Baru</h3>
+        <button type="button" onclick="closeModal('actionModalMarlinaNewReg')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveMarlinaNewRegProcessing(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="mrModalRegId">
+          <div class="modal-info-summary">
+            <div><strong>No. Registrasi:</strong> <span id="mrModalRegCode"
+                style="color:var(--primary); font-weight:800;">-</span></div>
+            <div><strong>Nama Siswa:</strong> <span id="mrModalName">-</span></div>
+            <div><strong>Asal Sekolah:</strong> <span id="mrModalSchool">-</span></div>
+            <div><strong>Mata Pelajaran:</strong> <span id="mrModalMapel"
+                style="font-weight:800; color:#0D9488;">-</span></div>
+            <div><strong>Pilihan Cabang:</strong> <span id="mrModalBranch" style="font-weight:700;">-</span></div>
+            <div><strong>Paket & Sesi:</strong> <span id="mrModalPackage">-</span></div>
+            <div><strong>Bukti Bayar:</strong> <span id="mrModalProofFile" style="color:#2563EB;">-</span></div>
+            <div id="mrModalProofPreview" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="mrModalAssignedBranch">Konfirmasi Penempatan Cabang Belajar</label>
+            <select id="mrModalAssignedBranch">
+              <option value="Cabang 1 (Pusat - Jl. Aeropala)">Cabang 1 (Pusat - Jl. Aeropala)</option>
+              <option value="Cabang 2 (Jl. Daeng Tata komp. Hartaco)">Cabang 2 (Jl. Daeng Tata komp. Hartaco)</option>
+              <option value="Cabang 3 (Jl. Telkomas Raya BTP No 1)">Cabang 3 (Jl. Telkomas Raya BTP No 1)</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="mrModalAssignedTutor">Tentukan Guru / Tutor Pembimbing</label>
+            <select id="mrModalAssignedTutor">
+              <option value="Kak Dimas Prasetyo">Kak Dimas Prasetyo (Matematika & IPA)</option>
+              <option value="Kak Siti Sarah Rahmawati">Kak Siti Sarah Rahmawati (Calistung & B. Inggris)</option>
+              <option value="Kak Fajar Nugraha">Kak Fajar Nugraha (Fisika & Kimia)</option>
+              <option value="Kak Ilham Ramadhan">Kak Ilham Ramadhan (B. Inggris & IPS)</option>
+              <option value="Kak Nurul Hidayah">Kak Nurul Hidayah (SD All Mapel)</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 16px;">
+            <label for="mrModalStartDate">Tanggal Mulai Belajar Perdana</label>
+            <input type="date" id="mrModalStartDate" required>
+          </div>
+
+          <div>
+            <a href="#" id="mrModalWaLink" target="_blank" class="btn-wa-shortcut"
+              style="width:100%; justify-content:center; padding:9px; margin-bottom:8px;">
+              <span>💬 Kirim Konfirmasi Pendaftaran via WhatsApp</span>
+            </a>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalMarlinaNewReg')">Batal</button>
+          <button type="submit" class="btn-modal-save" style="background:#0D9488;">✓ Terima & Masukkan ke Database
+            Siswa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 11. MODAL DAFTAR ULANG ALUMNI SELESAI LES (MARLINA) -->
+  <div class="admin-modal-overlay" id="actionModalMarlinaReEnroll" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">🎓 Daftar Ulang / Perpanjang Paket Alumni</h3>
+        <button type="button" onclick="closeModal('actionModalMarlinaReEnroll')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveMarlinaReEnroll(event)">
+        <div class="admin-modal-body">
+          <input type="hidden" id="reModalAlumniId">
+          <div class="modal-info-summary">
+            <div><strong>ID Alumni:</strong> <span id="reModalCode">-</span></div>
+            <div><strong>Nama Siswa:</strong> <span id="reModalName">-</span></div>
+            <div><strong>Asal Sekolah:</strong> <span id="reModalSchool">-</span></div>
+            <div><strong>Riwayat Mapel Sebelumnya:</strong> <span id="reModalPrevMapel">-</span></div>
+            <div><strong>Cabang Sebelumnya:</strong> <span id="reModalPrevBranch">-</span></div>
+            <div><strong>Total Sesi Selesai:</strong> <span id="reModalCompletedSessions">-</span></div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="reModalNewPackage">Pilih Paket Perpanjangan Baru</label>
+            <select id="reModalNewPackage" required>
+              <option value="Paket 8 Pertemuan/Bulan">Paket 8 Pertemuan/Bulan</option>
+              <option value="Paket 12 Pertemuan/Bulan" selected>Paket 12 Pertemuan/Bulan</option>
+              <option value="Paket Multi-Bulan (16 - 48 Pertemuan)">Paket Multi-Bulan (16 - 48 Pertemuan)</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="reModalMapel">Mata Pelajaran yang Diambil Sekarang</label>
+            <input type="text" id="reModalMapel" required placeholder="Contoh: Matematika & IPA Lanjutan">
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="reModalBranch">Pilihan Cabang Bimbingan</label>
+            <select id="reModalBranch" required>
+              <option value="Cabang 1 (Pusat - Jl. Aeropala)">Cabang 1 (Pusat - Jl. Aeropala)</option>
+              <option value="Cabang 2 (Jl. Daeng Tata komp. Hartaco)">Cabang 2 (Jl. Daeng Tata komp. Hartaco)</option>
+              <option value="Cabang 3 (Jl. Telkomas Raya BTP No 1)">Cabang 3 (Jl. Telkomas Raya BTP No 1)</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 14px;">
+            <label for="reModalSession">Pilihan Sesi Jam Belajar (WITA)</label>
+            <select id="reModalSession">
+              <option value="10:00 WITA">10:00 WITA (Pagi)</option>
+              <option value="11:00 WITA">11:00 WITA (Siang)</option>
+              <option value="14:00 WITA" selected>14:00 WITA (Siang)</option>
+              <option value="15:15 WITA">15:15 WITA (Sore)</option>
+              <option value="16:30 WITA">16:30 WITA (Sore)</option>
+            </select>
+          </div>
+
+          <div>
+            <a href="#" id="reModalWaLink" target="_blank" class="btn-wa-shortcut"
+              style="width:100%; justify-content:center; padding:9px;">
+              <span>📲 Hubungi Ortu Mengenai Promo Daftar Ulang</span>
+            </a>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel"
+            onclick="closeModal('actionModalMarlinaReEnroll')">Batal</button>
+          <button type="submit" class="btn-modal-save" style="background:#0D9488;">Aktifkan Kembali Sebagai
+            Siswa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 12. MODAL TAMBAH SISWA MANUAL (MARLINA) -->
+  <div class="admin-modal-overlay" id="actionModalMarlinaAddStudent" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">➕ Tambah Siswa Baru Manual ke Sistem</h3>
+        <button type="button" onclick="closeModal('actionModalMarlinaAddStudent')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveMarlinaAddStudent(event)">
+        <div class="admin-modal-body">
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="addModalName">Nama Lengkap Siswa</label>
+            <input type="text" id="addModalName" required placeholder="Contoh: Muhammad Rayhan">
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="addModalSchool">Kelas / Asal Sekolah</label>
+            <input type="text" id="addModalSchool" required placeholder="Contoh: Kelas 5 - SD Islam Athirah">
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="addModalWa">Nomor WhatsApp Orang Tua</label>
+            <input type="text" id="addModalWa" required placeholder="Contoh: 081234567890">
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="addModalBranch">Pilihan Cabang</label>
+            <select id="addModalBranch" required>
+              <option value="Cabang 1 (Pusat - Jl. Aeropala)">Cabang 1 (Pusat - Jl. Aeropala)</option>
+              <option value="Cabang 2 (Jl. Daeng Tata komp. Hartaco)">Cabang 2 (Jl. Daeng Tata komp. Hartaco)</option>
+              <option value="Cabang 3 (Jl. Telkomas Raya BTP No 1)">Cabang 3 (Jl. Telkomas Raya BTP No 1)</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="addModalMapel">Mata Pelajaran yang Diambil</label>
+            <input type="text" id="addModalMapel" required placeholder="Contoh: Matematika & IPA SD">
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom: 12px;">
+            <div class="modal-field">
+              <label for="addModalPackage">Pilihan Paket Les</label>
+              <select id="addModalPackage" required onchange="window.updateMarlinaAddEndDate()">
+                <option value="Paket 8 Pertemuan - 1 Bulan">Program 8 Pertemuan (1 Bulan) — Rp 275.000</option>
+                <option value="Paket 8 Pertemuan - 2 Bulan">Program 8 Pertemuan (2 Bulan) — Rp 400.000</option>
+                <option value="Paket 8 Pertemuan - 3 Bulan">Program 8 Pertemuan (3 Bulan) — Rp 580.000</option>
+                <option value="Paket 12 Pertemuan - 1 Bulan" selected>Program 12 Pertemuan (1 Bulan) — Rp 350.000</option>
+                <option value="Paket 12 Pertemuan - 2 Bulan">Program 12 Pertemuan (2 Bulan) — Rp 550.000</option>
+                <option value="Paket 12 Pertemuan - 3 Bulan">Program 12 Pertemuan (3 Bulan) — Rp 750.000</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="addModalSession">Sesi Belajar (WITA)</label>
+              <select id="addModalSession">
+                <option value="10:00 WITA">10:00 WITA</option>
+                <option value="11:00 WITA">11:00 WITA</option>
+                <option value="14:00 WITA" selected>14:00 WITA</option>
+                <option value="15:15 WITA">15:15 WITA</option>
+                <option value="16:30 WITA">16:30 WITA</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom: 4px; background:#F0FDF4; border:1px solid #BBF7D0; border-radius:10px; padding:12px;">
+            <div class="modal-field" style="margin-bottom:0;">
+              <label for="addModalStartDate" style="color:#065F46;">Tanggal Mulai Les</label>
+              <input type="date" id="addModalStartDate" required onchange="window.updateMarlinaAddEndDate()">
+            </div>
+            <div class="modal-field" style="margin-bottom:0;">
+              <label for="addModalEndDatePreview" style="color:#065F46;">Tanggal Akhir Les (Otomatis)</label>
+              <input type="date" id="addModalEndDatePreview" readonly
+                style="background:#ECFDF5; color:#047857; font-weight:800; cursor:not-allowed;">
+            </div>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel"
+            onclick="closeModal('actionModalMarlinaAddStudent')">Batal</button>
+          <button type="submit" class="btn-modal-save" style="background:#0D9488;">+ Simpan Siswa Baru</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 13. MODAL CATAT PEMASUKAN KAS MANUAL (RESKY AMELIA) -->
+  <div class="admin-modal-overlay" id="actionModalAddIncome" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">➕ Catat Pemasukan Kas Rizky Privat</h3>
+        <button type="button" onclick="closeModal('actionModalAddIncome')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveManualIncomeAction(event)">
+        <div class="admin-modal-body">
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="incCategory">Kategori Pemasukan</label>
+            <select id="incCategory" required>
+              <option value="SPP Les Bulanan Siswa">SPP Les Bulanan Siswa</option>
+              <option value="Pendaftaran Siswa Baru">Pendaftaran Siswa Baru</option>
+              <option value="Perpanjangan Paket Les">Perpanjangan Paket Les</option>
+              <option value="Penjualan Modul & Buku Belajar">Penjualan Modul & Buku Belajar</option>
+              <option value="Pemasukan Kerjasama & Event">Pemasukan Kerjasama & Event</option>
+              <option value="Pemasukan Lainnya">Pemasukan Lainnya</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="incPayer">Nama Pembayar / Siswa / Keterangan</label>
+            <input type="text" id="incPayer" required placeholder="Contoh: Pembayaran SPP Ananda Rizky - 12 Sesi">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div class="modal-field">
+              <label for="incBranch">Cabang Bimbel</label>
+              <select id="incBranch" required>
+                <option value="Cabang 1 (Pusat - Jl. Aeropala)">Cabang 1 (Jl. Aeropala)</option>
+                <option value="Cabang 2 (Jl. Daeng Tata komp. Hartaco)">Cabang 2 (Hartaco)</option>
+                <option value="Cabang 3 (Jl. Telkomas Raya BTP No 1)">Cabang 3 (Telkomas BTP)</option>
+                <option value="Kantor Pusat">Kantor Pusat</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="incMethod">Metode Pembayaran</label>
+              <select id="incMethod">
+                <option value="Transfer BCA">Transfer BCA</option>
+                <option value="Transfer Mandiri">Transfer Mandiri</option>
+                <option value="QRIS / E-Wallet">QRIS / E-Wallet</option>
+                <option value="Tunai / Cash">Tunai / Cash</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 16px;">
+            <label for="incAmount">Nominal Pemasukan (Rp)</label>
+            <input type="number" id="incAmount" required min="1000" step="5000" placeholder="Contoh: 600000">
+          </div>
+
+          <div
+            style="background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px; padding: 12px; font-size: 0.82rem; color: #065F46;">
+            ✅ Saldo Kas Rizky Privat akan <strong>bertambah secara otomatis</strong> sesuai nominal yang dimasukkan.
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalAddIncome')">Batal</button>
+          <button type="submit" class="btn-modal-save" style="background: #059669;">+ Tambah ke Saldo Kas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 14. MODAL CATAT PENGELUARAN KAS MANUAL (RESKY AMELIA) -->
+  <div class="admin-modal-overlay" id="actionModalAddExpense" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">➖ Catat Pengeluaran Kas Rizky Privat</h3>
+        <button type="button" onclick="closeModal('actionModalAddExpense')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveManualExpenseAction(event)">
+        <div class="admin-modal-body">
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="expCategory">Kategori Pengeluaran</label>
+            <select id="expCategory" required>
+              <option value="Penggajian Karyawan / Staff">Penggajian Karyawan / Staff</option>
+              <option value="Honor Tutor / Guru Pengganti">Honor Tutor / Guru Pengganti</option>
+              <option value="Sewa Gedung / Ruangan Kelas">Sewa Gedung / Ruangan Kelas</option>
+              <option value="Listrik, Air & Utilitas Kantor">Listrik, Air & Utilitas Kantor</option>
+              <option value="WiFi & Internet 3 Cabang">WiFi & Internet 3 Cabang</option>
+              <option value="ATK & Fotokopi Modul Belajar">ATK & Fotokopi Modul Belajar</option>
+              <option value="Konsumsi Rapat & Tutor">Konsumsi Rapat & Tutor</option>
+              <option value="Promosi & Pemasaran">Promosi & Pemasaran</option>
+              <option value="Biaya Operasional Lainnya">Biaya Operasional Lainnya</option>
+            </select>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="expRecipient">Keterangan / Penerima Pembayaran</label>
+            <input type="text" id="expRecipient" required
+              placeholder="Contoh: Pembayaran Token Listrik PLN Ruang Kelas Pusat">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div class="modal-field">
+              <label for="expBranch">Cabang Bimbel</label>
+              <select id="expBranch" required>
+                <option value="Cabang 1 (Pusat - Jl. Aeropala)">Cabang 1 (Jl. Aeropala)</option>
+                <option value="Cabang 2 (Jl. Daeng Tata komp. Hartaco)">Cabang 2 (Hartaco)</option>
+                <option value="Cabang 3 (Jl. Telkomas Raya BTP No 1)">Cabang 3 (Telkomas BTP)</option>
+                <option value="Semua Cabang / Kantor Pusat">Semua Cabang / Pusat</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="expMethod">Metode Pengeluaran</label>
+              <select id="expMethod">
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="Kas Tunai Kantor">Kas Tunai Kantor</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 16px;">
+            <label for="expAmount">Nominal Pengeluaran (Rp)</label>
+            <input type="number" id="expAmount" required min="1000" step="5000" placeholder="Contoh: 350000">
+          </div>
+
+          <div
+            style="background: #FEF2F2; border: 1px solid #FECDD3; border-radius: 8px; padding: 12px; font-size: 0.82rem; color: #991B1B;">
+            ⚠️ Saldo Kas Rizky Privat akan <strong>otomatis berkurang</strong> dan tercatat pada Buku Kas.
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalAddExpense')">Batal</button>
+          <button type="submit" class="btn-modal-save" style="background: #DC2626;">- Potong dari Saldo Kas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 15. MODAL TAMBAH KARYAWAN / GURU BARU UNTUK PENGGAJIAN (RESKY AMELIA) -->
+  <div class="admin-modal-overlay" id="actionModalAddEmployee" role="dialog" aria-modal="true">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 class="admin-modal-title">👨‍🏫 Tambah Karyawan / Guru Baru (Payroll)</h3>
+        <button type="button" onclick="closeModal('actionModalAddEmployee')"
+          style="background:none; border:none; cursor:pointer; font-size:1.2rem;">✕</button>
+      </div>
+      <form onsubmit="saveAddEmployeeAction(event)">
+        <div class="admin-modal-body">
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="empName">Nama Lengkap Karyawan / Guru</label>
+            <input type="text" id="empName" required placeholder="Contoh: Nurul Hidayah, S.Pd">
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div class="modal-field">
+              <label for="empType">Tipe / Jabatan</label>
+              <select id="empType" required>
+                <option value="Guru Privat Home-to-Home">Guru Privat Home-to-Home</option>
+                <option value="Guru Kelas Reguler">Guru Kelas Reguler</option>
+                <option value="Staff Administrasi & CS">Staff Administrasi & CS</option>
+                <option value="Staff Operasional & Fasilitas">Staff Operasional & Fasilitas</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label for="empSpecialty">Spesialisasi / Tugas</label>
+              <input type="text" id="empSpecialty" required placeholder="Contoh: Matematika & IPA SD">
+            </div>
+          </div>
+
+          <div class="modal-field" style="margin-bottom: 12px;">
+            <label for="empBranch">Penempatan Cabang</label>
+            <select id="empBranch" required>
+              <option value="Cabang 1 (Pusat - Jl. Aeropala)">Cabang 1 (Pusat - Jl. Aeropala)</option>
+              <option value="Cabang 2 (Jl. Daeng Tata komp. Hartaco)">Cabang 2 (Jl. Daeng Tata komp. Hartaco)</option>
+              <option value="Cabang 3 (Jl. Telkomas Raya BTP No 1)">Cabang 3 (Jl. Telkomas Raya BTP No 1)</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+            <div class="modal-field">
+              <label for="empSessions">Sesi / Jam</label>
+              <input type="number" id="empSessions" value="12" min="1" required>
+            </div>
+            <div class="modal-field">
+              <label for="empRate">Rate/Sesi (Rp)</label>
+              <input type="number" id="empRate" value="70000" step="5000" required>
+            </div>
+            <div class="modal-field">
+              <label for="empTransport">Transport (Rp)</label>
+              <input type="number" id="empTransport" value="100000" step="10000" required>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="modal-field">
+              <label for="empBank">Rekening Bank</label>
+              <input type="text" id="empBank" placeholder="Contoh: BCA 8420-112-990">
+            </div>
+            <div class="modal-field">
+              <label for="empWa">No. WhatsApp</label>
+              <input type="text" id="empWa" placeholder="Contoh: 081234567890">
+            </div>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalAddEmployee')">Batal</button>
+          <button type="submit" class="btn-modal-save" style="background: #EA580C;">+ Simpan ke Sistem Payroll</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 16. MODAL DAFTAR PEMBAYAR SPP PER CABANG (RESKY AMELIA) -->
+  <div class="admin-modal-overlay" id="actionModalBranchPayers">
+    <div class="admin-modal-dialog" style="max-width: 820px; width: 95%;">
+      <div class="admin-modal-header" style="background: #ECFDF5; border-bottom: 1.5px solid #A7F3D0;">
+        <div>
+          <h3 style="color: #065F46;" id="branchPayersTitle">📋 Daftar Pembayar SPP - Cabang 1</h3>
+          <p id="branchPayersSubtitle" style="margin: 4px 0 0; font-size: 0.82rem; color: #047857;">Rincian seluruh
+            siswa yang membayar SPP pada cabang ini</p>
+        </div>
+        <button class="btn-modal-close" onclick="closeModal('actionModalBranchPayers')">✕</button>
+      </div>
+      <div class="admin-modal-body" style="max-height: 65vh; overflow-y: auto;">
+        <div class="sheet-table-wrapper">
+          <table class="spreadsheet-table" id="tableBranchPayers">
+            <thead>
+              <tr>
+                <th style="width: 40px;">No</th>
+                <th>Waktu & Tanggal</th>
+                <th>No. Transaksi</th>
+                <th>Nama Pembayar / Siswa</th>
+                <th>Metode & Rincian</th>
+                <th>Nominal (Rp)</th>
+                <th>Dicatat Oleh</th>
+              </tr>
+            </thead>
+            <tbody id="tableBranchPayersBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="admin-modal-footer">
+        <div style="margin-right: auto; font-weight: 800; color: #065F46;" id="branchPayersTotalText">Total: Rp 0</div>
+        <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalBranchPayers')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 17. MODAL TAMBAH CALON SISWA PROSPEK PROMO -->
+  <div class="admin-modal-overlay" id="actionModalAddProspect">
+    <div class="admin-modal-dialog" style="max-width: 500px;">
+      <div class="admin-modal-header" style="background: #EFF6FF; border-bottom: 1.5px solid #BFDBFE;">
+        <h3 style="color: #1E40AF;">🎯 Tambah Calon Siswa (Prospek Promo)</h3>
+        <button class="btn-modal-close" onclick="closeModal('actionModalAddProspect')">✕</button>
+      </div>
+      <form onsubmit="window.saveNewProspect(event)">
+        <div class="admin-modal-body">
+          <div class="modal-field">
+            <label for="prospectName">Nama Calon Siswa / Orang Tua</label>
+            <input type="text" id="prospectName" placeholder="Contoh: Ibu Rina (Ananda Daffa)" required>
+          </div>
+          <div class="modal-field">
+            <label for="prospectWa">No. WhatsApp</label>
+            <input type="text" id="prospectWa" placeholder="Contoh: 081234567890" required>
+          </div>
+          <div class="modal-field">
+            <label for="prospectCabang">Cabang Diminati</label>
+            <select id="prospectCabang" required>
+              <option value="Cabang 1 (Pusat - Jl. Aeropala)">Cabang 1 (Pusat - Jl. Aeropala)</option>
+              <option value="Cabang 2 (Jl. Daeng Tata komp. Hartaco)">Cabang 2 (Jl. Daeng Tata komp. Hartaco)</option>
+              <option value="Cabang 3 (Jl. Telkomas Raya BTP No 1)">Cabang 3 (Jl. Telkomas Raya BTP No 1)</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="prospectNote">Kebutuhan / Program Diminati</label>
+            <input type="text" id="prospectNote" placeholder="Contoh: Les Privat Matematika SD Kelas 5" required>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeModal('actionModalAddProspect')">Batal</button>
+          <button type="submit" class="btn-modal-save" style="background: #2563EB;">+ Simpan Prospek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="admin-toast" id="adminToast">
+    <span>🔔</span>
+    <span class="toast-text">Pemberitahuan</span>
+  </div>
+
+  <!-- Filter Table Script -->
+  <script>
+    function filterTable(input, tableBodyId) {
+      const filter = input.value.toLowerCase();
+      const tbody = document.getElementById(tableBodyId);
+      if (!tbody) return;
+      const rows = tbody.getElementsByTagName('tr');
+      for (let i = 0; i < rows.length; i++) {
+        const text = rows[i].textContent || rows[i].innerText;
+        rows[i].style.display = text.toLowerCase().includes(filter) ? '' : 'none';
+      }
+    }
+  </script>
+
+  <!-- Supabase Cloud & Admin JS Logic -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/cloud-sync.js?v=20261204"></script>
+  <script src="js/admin.js?v=20261204"></script>
+</body>
+
+</html>
